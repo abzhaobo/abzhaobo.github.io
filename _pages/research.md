@@ -17,14 +17,14 @@ My research explores how institutions shape economic and financial outcomes, and
     {% bibliography --group_by none -f working_papers %}
   </div>
 
-  <h2 class="research-section-title">Publications</h2>
-  <div class="publications">
-    {% bibliography --group_by none -f papers %}
-  </div>
-
   <h2 class="research-section-title">Works in Progress</h2>
   <div class="publications">
     {% bibliography --group_by none -f work_in_progress %}
+  </div>
+
+  <h2 class="research-section-title">Publications</h2>
+  <div class="publications">
+    {% bibliography --group_by none -f papers %}
   </div>
 </div>
 

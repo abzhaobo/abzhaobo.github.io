@@ -466,7 +466,7 @@ html[data-theme="dark"] .post-list.post-list-compact {
 .research-page {
   h2.research-section-title {
     padding-top: 0 !important;
-    margin-top: 1.5rem !important;
+    margin-top: 1.85rem !important;
     margin-bottom: 0.5rem;
     padding-bottom: 0.35rem;
     font-size: 1.2rem;
@@ -481,6 +481,14 @@ html[data-theme="dark"] .post-list.post-list-compact {
 
   .publications {
     margin-top: 0;
+
+    &:not(.about-selected-papers) {
+      padding-left: 1.1rem;
+
+      @media (max-width: 576px) {
+        padding-left: 0.65rem;
+      }
+    }
 
     ol.bibliography {
       li {
@@ -682,7 +690,7 @@ html[data-theme="dark"] .post-list.post-list-compact {
     padding: 0.95rem 1.1rem;
     border-radius: 6px;
     border-left: 2px solid var(--global-divider-color);
-    background-color: rgba(128, 128, 128, 0.05);
+    background-color: #f1efe9;
     font-size: 0.92rem;
     line-height: 1.65;
 
@@ -754,7 +762,7 @@ html[data-theme="dark"] .post-list.post-list-compact {
 
 html[data-theme="dark"] .about-page {
   .about-note-card {
-    background-color: rgba(255, 255, 255, 0.04);
+    background-color: #252320;
   }
 }
 
@@ -765,7 +773,7 @@ html[data-theme="dark"] .about-page {
   line-height: 1.65;
   border-left: 2px solid var(--global-divider-color);
   border-radius: 6px;
-  background-color: rgba(128, 128, 128, 0.05);
+  background-color: #f1efe9;
   padding: 0.85rem 1.1rem;
   margin: 1rem 0;
   color: var(--global-text-color);
@@ -787,6 +795,6 @@ html[data-theme="dark"] .about-page {
 html[data-theme="dark"] {
   .research-page ~ blockquote,
   .courses ~ blockquote {
-    background-color: rgba(255, 255, 255, 0.04);
+    background-color: #252320;
   }
 }

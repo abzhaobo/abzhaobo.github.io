@@ -38,7 +38,7 @@ Hello! I'm Bo Zhao, an Associate Professor in the School of Finance at Nankai Un
 
 <div class="about-section research-page">
   <div class="about-section-header">
-    <h2 class="about-section-title">Selected Papers</h2>
+    <h2 class="about-section-title">Some Papers</h2>
     <a class="about-section-more" href="{{ '/research/' | relative_url }}">All papers &rarr;</a>
   </div>
   <div class="publications about-selected-papers">
@@ -49,7 +49,7 @@ Hello! I'm Bo Zhao, an Associate Professor in the School of Finance at Nankai Un
 
 <div class="about-recent">
   <div class="about-section-header">
-    <h2 class="about-section-title">Selected Writing</h2>
+    <h2 class="about-section-title">Some Writing</h2>
     <a class="about-section-more" href="{{ '/blog/' | relative_url }}">All posts &rarr;</a>
   </div>
   <ul class="post-list post-list-compact about-recent-list">
