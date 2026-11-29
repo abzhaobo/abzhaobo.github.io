@@ -38,12 +38,6 @@
     {{ title }}
   {% endif %}
 </title>
-<meta name="author" content="{{ author_name }}">
-<meta name="description" content="{% if page.description %}{{ page.description }}{% else %}{{ site.description }}{% endif %}">
-{% if page.keywords or site.keywords %}
-  <meta name="keywords" content="{% if page.keywords %}{{ page.keywords }}{% else %}{{ site.keywords }}{% endif %}">
-{% endif %}
-
 {% assign is_blog_post = false %}
 {% if page.url != '/blog/index.html' and page.url contains '/blog/' %}
   {% unless page.url contains '/tag/' or page.url contains '/category/' %}
@@ -51,24 +45,65 @@
   {% endunless %}
 {% endif %}
 
+{% if page.description != blank %}
+  {% assign meta_description = page.description | strip_html | normalize_whitespace | escape %}
+{% elsif is_blog_post and page.content != blank %}
+  {% assign meta_description = page.content | markdownify | strip_html | normalize_whitespace | truncate: 140 | escape %}
+{% else %}
+  {% assign meta_description = site.description | strip_html | normalize_whitespace | escape %}
+{% endif %}
+
+<meta name="author" content="{{ author_name }}">
+<meta name="description" content="{{ meta_description }}">
+{% if page.keywords or site.keywords %}
+  <meta name="keywords" content="{% if page.keywords %}{{ page.keywords }}{% else %}{{ site.keywords }}{% endif %}">
+{% endif %}
+
 {% if site.serve_og_meta %}
+  {% if page.url != '/' and page.title != blank and page.title != 'blank' %}
+    {% assign og_title = page.title | strip_html | normalize_whitespace | escape %}
+  {% else %}
+    {% assign og_title = title | strip_html | normalize_whitespace | escape %}
+  {% endif %}
+
+  {% assign og_image_raw = '' %}
+  {% if page.og_image != blank %}
+    {% assign og_image_raw = page.og_image %}
+  {% elsif page.thumbnail != blank %}
+    {% assign og_image_raw = page.thumbnail %}
+  {% elsif site.og_image != blank %}
+    {% assign og_image_raw = site.og_image %}
+  {% endif %}
+
+  {% assign og_image_url = '' %}
+  {% if og_image_raw != blank %}
+    {% if og_image_raw contains '://' %}
+      {% assign og_image_url = og_image_raw %}
+    {% else %}
+      {% assign og_image_url = og_image_raw | absolute_url %}
+    {% endif %}
+  {% endif %}
+
   <!-- OpenGraph -->
-  <meta property="og:site_name" content="{{ title }}">
+  <meta property="og:site_name" content="{{ title | strip_html | normalize_whitespace | escape }}">
   <meta property="og:type" content="{% if is_blog_post %}article{% else %}website{% endif %}">
-  <meta property="og:title" content="{% if page.title %}{{ title }} | {{ page.title }}{% else %}{{ title }}{% endif %}">
+  <meta property="og:title" content="{{ og_title }}">
   <meta property="og:url" content="{{ page.url | prepend: site.baseurl | prepend: site.url | remove_first: 'index.html' }}">
-  <meta property="og:description" content="{% if page.description %}{{ page.description }}{% else %}{{ site.description }}{% endif %}">
-  {% if page.og_image or site.og_image %}
-    <meta property="og:image" content="{% if page.og_image %}{{ page.og_image }}{% else %}{{ site.og_image }}{% endif %}">
+  <meta property="og:description" content="{{ meta_description }}">
+  {% if is_blog_post and page.date %}
+    <meta property="article:published_time" content="{{ page.date | date_to_xmlschema }}">
+  {% endif %}
+  {% if og_image_url != blank %}
+    <meta property="og:image" content="{{ og_image_url }}">
   {% endif %}
   <meta property="og:locale" content="{{ site.lang }}">
 
   <!-- Twitter card -->
-  <meta name="twitter:card" content="summary">
-  <meta name="twitter:title" content="{% if page.title %}{{ page.title }}{% else %}{{ title }}{% endif %}">
-  <meta name="twitter:description" content="{% if page.description %}{{ page.description }}{% else %}{{ site.description }}{% endif %}">
-  {% if page.og_image or site.og_image %}
-    <meta name="twitter:image" content="{% if page.og_image %}{{ page.og_image }}{% else %}{{ site.og_image }}{% endif %}">
+  <meta name="twitter:card" content="{% if page.og_image != blank or page.thumbnail != blank %}summary_large_image{% else %}summary{% endif %}">
+  <meta name="twitter:title" content="{{ og_title }}">
+  <meta name="twitter:description" content="{{ meta_description }}">
+  {% if og_image_url != blank %}
+    <meta name="twitter:image" content="{{ og_image_url }}">
   {% endif %}
   {% if site.x_username %}
     <meta name="twitter:site" content="@{{ site.x_username }}">

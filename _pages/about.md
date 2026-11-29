@@ -2,7 +2,6 @@
 layout: about
 title: About 介绍
 permalink: /
-subtitle: "Associate Professor, School of Finance, Nankai University · 南开大学金融学院副教授"
 
 profile:
   align: right
