@@ -25,6 +25,94 @@
   }
 }
 
+// Blog Category Filter & Legend Bar
+.blog-category-filter {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.45rem;
+  margin: 1rem 0 0.65rem;
+
+  .blog-cat-btn {
+    appearance: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    padding: 0.22rem 0.65rem;
+    font-size: 0.84rem;
+    font-weight: 400;
+    line-height: 1.4;
+    border-radius: 999px;
+    border: 1px solid var(--global-divider-color);
+    background: transparent;
+    color: var(--global-text-color-light);
+    cursor: pointer;
+    transition: color 0.16s ease, border-color 0.16s ease, background-color 0.16s ease;
+
+    &:hover {
+      color: var(--global-text-color);
+      border-color: var(--global-text-color-light);
+    }
+
+    &.active {
+      color: var(--global-text-color);
+      border-color: var(--global-text-color-light);
+      background-color: rgba(128, 128, 128, 0.08);
+    }
+
+    &:focus-visible {
+      outline: 2px solid var(--global-theme-color);
+      outline-offset: 2px;
+    }
+  }
+
+  .blog-cat-count {
+    font-size: 0.76rem;
+    opacity: 0.72;
+  }
+
+  .cat-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    display: inline-block;
+  }
+
+  .cat-dot-cool {
+    background-color: #4a7fa8;
+  }
+
+  .cat-dot-accent {
+    background-color: var(--global-theme-color);
+  }
+
+  .cat-dot-warm {
+    background-color: #b87b2e;
+  }
+
+  .cat-dot-sage {
+    background-color: #468a6a;
+  }
+}
+
+html[data-theme="dark"] .blog-category-filter {
+  .cat-dot-cool {
+    background-color: #69a8b8;
+  }
+
+  .cat-dot-accent {
+    background-color: #c476b2;
+  }
+
+  .cat-dot-warm {
+    background-color: #c9944c;
+  }
+
+  .cat-dot-sage {
+    background-color: #6ea888;
+  }
+}
+
 // Compact Blog Post List (B3: pure text + optional thumbnail / bg_img / bg_color)
 .post-list.post-list-compact {
   margin-top: 0.75rem;
@@ -34,6 +122,10 @@
     border-bottom: 1px solid var(--global-divider-color);
     padding: 0.7rem 0.55rem;
     transition: background-color 0.16s ease, filter 0.16s ease;
+
+    &[hidden] {
+      display: none !important;
+    }
 
     &:hover {
       background-color: rgba(128, 128, 128, 0.05);
@@ -45,7 +137,7 @@
       margin: 0.35rem 0;
       background-color: var(--post-bg-color, rgba(128, 128, 128, 0.06));
       border-bottom-color: transparent;
-      border-left: 3px solid var(--post-bg-accent, var(--global-theme-color));
+      border-left: 2px solid var(--post-bg-accent, var(--global-theme-color));
 
       &:hover {
         background-color: var(--post-bg-color, rgba(128, 128, 128, 0.06));
@@ -59,18 +151,18 @@
     }
 
     &.bg-tint-warm {
-      --post-bg-color: rgba(242, 145, 5, 0.08);
-      --post-bg-accent: #d9820b;
+      --post-bg-color: rgba(196, 132, 45, 0.08);
+      --post-bg-accent: #b87b2e;
     }
 
     &.bg-tint-cool {
-      --post-bg-color: rgba(0, 118, 223, 0.07);
-      --post-bg-accent: #2b7de9;
+      --post-bg-color: rgba(56, 118, 168, 0.075);
+      --post-bg-accent: #4a7fa8;
     }
 
     &.bg-tint-sage {
-      --post-bg-color: rgba(46, 158, 107, 0.08);
-      --post-bg-accent: #2e9e6b;
+      --post-bg-color: rgba(62, 134, 100, 0.08);
+      --post-bg-accent: #468a6a;
     }
 
     &.bg-tint-neutral {
@@ -175,6 +267,11 @@
     color: var(--global-text-color-light);
     white-space: nowrap;
 
+    .compact-post-cat {
+      font-size: 0.76rem;
+      color: var(--post-bg-accent, var(--global-text-color-light));
+    }
+
     .gc-views {
       display: inline-flex;
       align-items: center;
@@ -200,6 +297,12 @@
       height: 100%;
       object-fit: cover;
       display: block;
+      cursor: zoom-in;
+      transition: opacity 0.16s ease;
+
+      &:hover {
+        opacity: 0.9;
+      }
     }
   }
 
@@ -238,19 +341,23 @@ html[data-theme="dark"] .post-list.post-list-compact {
   }
 
   .compact-post-item.bg-tint-accent {
-    --post-bg-color: rgba(38, 152, 186, 0.14);
+    --post-bg-color: rgba(196, 118, 178, 0.12);
+    --post-bg-accent: #c476b2;
   }
 
   .compact-post-item.bg-tint-warm {
-    --post-bg-color: rgba(242, 145, 5, 0.14);
+    --post-bg-color: rgba(212, 155, 75, 0.11);
+    --post-bg-accent: #c9944c;
   }
 
   .compact-post-item.bg-tint-cool {
-    --post-bg-color: rgba(38, 152, 186, 0.14);
+    --post-bg-color: rgba(105, 168, 184, 0.11);
+    --post-bg-accent: #69a8b8;
   }
 
   .compact-post-item.bg-tint-sage {
-    --post-bg-color: rgba(66, 185, 131, 0.14);
+    --post-bg-color: rgba(102, 168, 132, 0.11);
+    --post-bg-accent: #6ea888;
   }
 
   .compact-post-item.bg-tint-neutral {
@@ -585,6 +692,63 @@ html[data-theme="dark"] .post-list.post-list-compact {
       margin-top: 0.5rem;
       border-radius: 4px;
     }
+
+    &.has-pub-thumb {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 136px;
+      column-gap: 1rem;
+      align-content: start;
+
+      > .pub-title-row,
+      > .author,
+      > .periodical,
+      > .links,
+      > .badges {
+        grid-column: 1;
+      }
+
+      > .pub-thumb {
+        grid-column: 2;
+        grid-row: 1 / span 6;
+        align-self: center;
+        width: 136px;
+        height: 86px;
+        border-radius: 5px;
+        overflow: hidden;
+        border: 1px solid var(--global-divider-color);
+        background-color: #ffffff;
+        padding: 3px;
+
+        img {
+          width: 100%;
+          height: 100%;
+          object-fit: contain;
+          display: block;
+          cursor: zoom-in;
+          transition: opacity 0.16s ease;
+
+          &:hover {
+            opacity: 0.9;
+          }
+        }
+      }
+
+      > .hidden {
+        grid-column: 1 / -1;
+      }
+
+      @media (max-width: 576px) {
+        grid-template-columns: 1fr;
+
+        > .pub-thumb {
+          grid-column: 1;
+          grid-row: auto;
+          margin-top: 0.5rem;
+          width: 160px;
+          height: 100px;
+        }
+      }
+    }
   }
 }
 
@@ -744,12 +908,14 @@ html[data-theme="dark"] .post-list.post-list-compact {
     }
 
     .about-recent-list {
-      margin-top: 0;
+      margin-top: 0.5rem;
       margin-bottom: 0.5rem;
     }
   }
 
   .about-selected-papers {
+    margin-top: 0.25rem;
+
     ol.bibliography {
       margin-bottom: 0;
 

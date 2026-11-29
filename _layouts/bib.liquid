@@ -4,26 +4,7 @@
 {% endif %}
 
 <div class="row no-gutters">
-  {% if has_preview %}
-    <div class="col col-sm-2 abbr pr-sm-3">
-      {% if entry.preview contains '://' %}
-        <img class="preview z-depth-1 rounded" src="{{ entry.preview }}">
-      {% else %}
-        {% assign entry_path = entry.preview | prepend: '/assets/img/publication_preview/' %}
-        {%
-          include figure.liquid
-          loading="eager"
-          path=entry_path
-          sizes = "200px"
-          class="preview z-depth-1 rounded"
-          zoomable=true
-          alt=entry.preview
-        %}
-      {% endif %}
-    </div>
-  {% endif %}
-
-  <div id="{{ entry.key }}" class="pub-entry {% if has_preview %}col-sm-10{% else %}col-12{% endif %}">
+  <div id="{{ entry.key }}" class="pub-entry col-12{% if has_preview %} has-pub-thumb{% endif %}">
     <div class="pub-title-row">
       <div class="title">{{ entry.title }}</div>
       {%- if entry.abbr -%}
@@ -273,6 +254,19 @@
         ></span>
       {% endif %}
     </div>
+
+    {% if has_preview %}
+      {% if entry.preview contains '://' %}
+        {% assign preview_src = entry.preview %}
+      {% elsif entry.preview contains '/' %}
+        {% assign preview_src = entry.preview | relative_url %}
+      {% else %}
+        {% assign preview_src = entry.preview | prepend: '/assets/img/publication_preview/' | relative_url %}
+      {% endif %}
+      <div class="pub-thumb">
+        <img src="{{ preview_src }}" alt="{{ entry.title | escape }} preview" data-zoomable loading="lazy">
+      </div>
+    {% endif %}
 
     {% if site.enable_publication_badges %}
       {% assign entry_has_altmetric_badge = false %}

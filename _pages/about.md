@@ -55,52 +55,7 @@ Hello! I'm Bo Zhao, an Associate Professor in the School of Finance at Nankai Un
   <ul class="post-list post-list-compact about-recent-list">
     {% assign selected_posts = site.posts | where: "selected", true %}
     {% for post in selected_posts %}
-      {% assign raw_text = post.content | strip_html | strip_newlines %}
-      {% assign char_count = raw_text | remove: ' ' | size %}
-      {% assign word_count = raw_text | number_of_words %}
-      {% assign word_threshold = word_count | times: 7 %}
-      {% if char_count > word_threshold %}
-        {% assign read_time = char_count | divided_by: 450 | plus: 1 %}
-      {% else %}
-        {% assign read_time = word_count | divided_by: 200 | plus: 1 %}
-      {% endif %}
-
-      {% assign is_external = false %}
-      {% if post.redirect == blank %}
-        {% assign post_href = post.url | relative_url %}
-      {% elsif post.redirect contains '://' %}
-        {% assign post_href = post.redirect %}
-        {% assign is_external = true %}
-      {% else %}
-        {% assign post_href = post.redirect | relative_url %}
-      {% endif %}
-
-      <li class="compact-post-item">
-        <div class="compact-post-row">
-          <span class="compact-post-date">{{ post.date | date: '%Y-%m-%d' }}</span>
-          <div class="compact-post-main">
-            <a
-              class="compact-post-title"
-              href="{{ post_href }}"
-              {% if is_external %}target="_blank" rel="noopener noreferrer"{% endif %}
-            >
-              {{- post.title -}}
-              {% if is_external %}
-                <i class="fa-solid fa-arrow-up-right-from-square fa-2xs compact-post-ext-icon" aria-hidden="true"></i>
-              {% endif %}
-            </a>
-          </div>
-          <div class="compact-post-meta">
-            <span class="compact-post-readtime">{{ read_time }} min</span>
-            {% if site.enable_goatcounter and site.goatcounter_code and post.redirect == blank %}
-              <span class="gc-views" data-gc-path="{{ post.url | relative_url }}" hidden>
-                <i class="fa-regular fa-eye fa-xs" aria-hidden="true"></i>
-                <span class="gc-count-num"></span>
-              </span>
-            {% endif %}
-          </div>
-        </div>
-      </li>
+      {% include post_compact_item.liquid post=post %}
     {% endfor %}
   </ul>
 </div>

@@ -123,111 +123,80 @@ pagination:
 
   {% comment %}
     Optional per-post frontmatter for compact list styling:
-    - thumbnail: assets/img/...   (displays a small thumbnail on the right)
-    - bg_img: assets/img/...      (displays a subtle faded background strip)
-    - bg_color: warm              (preset: accent/warm/cool/sage/neutral, or any CSS color e.g. "#f8f5ff")
-    - description: "..."          (displays an optional single-line subtitle)
+    - categories: [AI] / [Academic] / [Essays] / [Data]  (auto-maps to cool / accent / warm / sage tint)
+    - thumbnail: assets/img/...             (displays a small zoomable thumbnail on the right)
+    - bg_img: assets/img/...                (displays a subtle faded background strip)
+    - bg_color: warm                        (manual override: accent/warm/cool/sage/neutral or CSS color)
+    - description: "..."                    (displays an optional single-line subtitle)
   {% endcomment %}
-  <ul class="post-list post-list-compact">
+  {% if page.pagination.enabled %}
+    {% assign postlist = paginator.posts %}
+  {% else %}
+    {% assign postlist = site.posts %}
+  {% endif %}
 
-    {% if page.pagination.enabled %}
-      {% assign postlist = paginator.posts %}
-    {% else %}
-      {% assign postlist = site.posts %}
+  {% assign ai_count = 0 %}
+  {% assign academic_count = 0 %}
+  {% assign essays_count = 0 %}
+  {% assign data_count = 0 %}
+  {% for p in postlist %}
+    {% assign p_cat = p.categories | first %}
+    {% if p_cat == 'AI' %}
+      {% assign ai_count = ai_count | plus: 1 %}
+    {% elsif p_cat == 'Academic' %}
+      {% assign academic_count = academic_count | plus: 1 %}
+    {% elsif p_cat == 'Essays' %}
+      {% assign essays_count = essays_count | plus: 1 %}
+    {% elsif p_cat == 'Data' %}
+      {% assign data_count = data_count | plus: 1 %}
     {% endif %}
+  {% endfor %}
 
-    {% assign bg_presets = "accent,warm,cool,sage,neutral" | split: "," %}
+  <div class="blog-category-filter" role="tablist" aria-label="Blog categories">
+    <button type="button" class="blog-cat-btn active" role="tab" aria-selected="true" data-blog-cat="all">
+      All <span class="blog-cat-count">{{ postlist.size }}</span>
+    </button>
+    <button type="button" class="blog-cat-btn" role="tab" aria-selected="false" data-blog-cat="AI">
+      <span class="cat-dot cat-dot-cool" aria-hidden="true"></span>AI <span class="blog-cat-count">{{ ai_count }}</span>
+    </button>
+    <button type="button" class="blog-cat-btn" role="tab" aria-selected="false" data-blog-cat="Academic">
+      <span class="cat-dot cat-dot-accent" aria-hidden="true"></span>Academic <span class="blog-cat-count">{{ academic_count }}</span>
+    </button>
+    <button type="button" class="blog-cat-btn" role="tab" aria-selected="false" data-blog-cat="Essays">
+      <span class="cat-dot cat-dot-warm" aria-hidden="true"></span>Essays <span class="blog-cat-count">{{ essays_count }}</span>
+    </button>
+    <button type="button" class="blog-cat-btn" role="tab" aria-selected="false" data-blog-cat="Data">
+      <span class="cat-dot cat-dot-sage" aria-hidden="true"></span>Data <span class="blog-cat-count">{{ data_count }}</span>
+    </button>
+  </div>
 
+  <ul class="post-list post-list-compact">
     {% for post in postlist %}
-
-      {% if post.external_source == blank %}
-        {% assign raw_text = post.content | strip_html | strip_newlines %}
-      {% else %}
-        {% assign raw_text = post.feed_content | strip_html | strip_newlines %}
-      {% endif %}
-      {% assign char_count = raw_text | remove: ' ' | size %}
-      {% assign word_count = raw_text | number_of_words %}
-      {% assign word_threshold = word_count | times: 7 %}
-      {% if char_count > word_threshold %}
-        {% assign read_time = char_count | divided_by: 450 | plus: 1 %}
-      {% else %}
-        {% assign read_time = word_count | divided_by: 200 | plus: 1 %}
-      {% endif %}
-
-      {% assign is_external = false %}
-      {% if post.redirect == blank %}
-        {% assign post_href = post.url | relative_url %}
-      {% elsif post.redirect contains '://' %}
-        {% assign post_href = post.redirect %}
-        {% assign is_external = true %}
-      {% else %}
-        {% assign post_href = post.redirect | relative_url %}
-      {% endif %}
-
-      {% assign has_bg_color = false %}
-      {% assign bg_tint_class = "" %}
-      {% assign custom_bg_color = "" %}
-      {% if post.bg_color != blank %}
-        {% assign has_bg_color = true %}
-        {% if bg_presets contains post.bg_color %}
-          {% assign bg_tint_class = " bg-tint-" | append: post.bg_color %}
-        {% else %}
-          {% assign custom_bg_color = post.bg_color %}
-        {% endif %}
-      {% endif %}
-
-      <li
-        class="compact-post-item{% if post.bg_img %} has-bg-img{% endif %}{% if has_bg_color %} has-bg-color{{ bg_tint_class }}{% endif %}{% if post.thumbnail %} has-thumb{% endif %}"
-        {% if post.bg_img or custom_bg_color != "" %}
-          style="{% if post.bg_img %}--post-bg-img: url('{{ post.bg_img | relative_url }}');{% endif %}{% if custom_bg_color != '' %}--post-bg-color: {{ custom_bg_color }};{% endif %}"
-        {% endif %}
-      >
-        <div class="compact-post-row">
-          <span class="compact-post-date">{{ post.date | date: '%Y-%m-%d' }}</span>
-
-          <div class="compact-post-main">
-            <a
-              class="compact-post-title"
-              href="{{ post_href }}"
-              {% if is_external %}target="_blank" rel="noopener noreferrer"{% endif %}
-            >
-              {{- post.title -}}
-              {% if is_external %}
-                <i class="fa-solid fa-arrow-up-right-from-square fa-2xs compact-post-ext-icon" aria-hidden="true"></i>
-              {% endif %}
-            </a>
-            {% if post.description != blank %}
-              <div class="compact-post-desc">{{ post.description }}</div>
-            {% endif %}
-          </div>
-
-          <div class="compact-post-meta">
-            <span class="compact-post-readtime">{{ read_time }} min</span>
-            {% if site.enable_goatcounter and site.goatcounter_code and post.redirect == blank %}
-              <span class="gc-views" data-gc-path="{{ post.url | relative_url }}" hidden>
-                <i class="fa-regular fa-eye fa-xs" aria-hidden="true"></i>
-                <span class="gc-count-num"></span>
-              </span>
-            {% endif %}
-          </div>
-
-          {% if post.thumbnail != blank %}
-            <a
-              class="compact-post-thumb"
-              href="{{ post_href }}"
-              {% if is_external %}target="_blank" rel="noopener noreferrer"{% endif %}
-              aria-hidden="true"
-              tabindex="-1"
-            >
-              <img src="{{ post.thumbnail | relative_url }}" alt="{{ post.title | escape }}" loading="lazy">
-            </a>
-          {% endif %}
-        </div>
-      </li>
-
+      {% include post_compact_item.liquid post=post %}
     {% endfor %}
-
   </ul>
+
+<script>
+  (function () {
+    var btns = document.querySelectorAll('.blog-cat-btn[data-blog-cat]');
+    var items = document.querySelectorAll('.post-list-compact .compact-post-item[data-post-cat]');
+    if (!btns.length || !items.length) return;
+
+    btns.forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var cat = btn.getAttribute('data-blog-cat');
+        btns.forEach(function (b) {
+          var active = b === btn;
+          b.classList.toggle('active', active);
+          b.setAttribute('aria-selected', active ? 'true' : 'false');
+        });
+        items.forEach(function (item) {
+          item.hidden = cat !== 'all' && item.getAttribute('data-post-cat') !== cat;
+        });
+      });
+    });
+  })();
+</script>
 
 {% if page.pagination.enabled %}
 {% include pagination.liquid %}

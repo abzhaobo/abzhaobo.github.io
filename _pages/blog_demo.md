@@ -40,9 +40,9 @@ sitemap: false
           <span class="compact-post-readtime">5 min</span>
           <span class="gc-views"><i class="fa-regular fa-eye fa-xs" aria-hidden="true"></i> <span>94</span></span>
         </div>
-        <a class="compact-post-thumb" href="{{ '/blog/' | relative_url }}" aria-hidden="true" tabindex="-1">
-          <img src="{{ 'assets/img/HEM.jpg' | relative_url }}" alt="右侧小缩略图示例" loading="lazy">
-        </a>
+        <div class="compact-post-thumb">
+          <img src="{{ 'assets/img/HEM.jpg' | relative_url }}" alt="右侧小缩略图示例" data-zoomable loading="lazy">
+        </div>
       </div>
     </li>
 
@@ -58,9 +58,9 @@ sitemap: false
           <span class="compact-post-readtime">4 min</span>
           <span class="gc-views"><i class="fa-regular fa-eye fa-xs" aria-hidden="true"></i> <span>215</span></span>
         </div>
-        <a class="compact-post-thumb" href="{{ '/blog/' | relative_url }}" aria-hidden="true" tabindex="-1">
-          <img src="{{ 'assets/img/hujinquan.jpeg' | relative_url }}" alt="小图加摘要示例" loading="lazy">
-        </a>
+        <div class="compact-post-thumb">
+          <img src="{{ 'assets/img/hujinquan.jpeg' | relative_url }}" alt="小图加摘要示例" data-zoomable loading="lazy">
+        </div>
       </div>
     </li>
 
@@ -156,9 +156,9 @@ sitemap: false
           <span class="compact-post-readtime">7 min</span>
           <span class="gc-views"><i class="fa-regular fa-eye fa-xs" aria-hidden="true"></i> <span>410</span></span>
         </div>
-        <a class="compact-post-thumb" href="{{ '/blog/' | relative_url }}" aria-hidden="true" tabindex="-1">
-          <img src="{{ 'assets/img/posts/science/life-expectancy.png' | relative_url }}" alt="组合样式示例" loading="lazy">
-        </a>
+        <div class="compact-post-thumb">
+          <img src="{{ 'assets/img/posts/science/life-expectancy.png' | relative_url }}" alt="组合样式示例" data-zoomable loading="lazy">
+        </div>
       </div>
     </li>
   </ul>
@@ -178,7 +178,42 @@ bg_color: warm                       # 可选：预设 accent / warm / cool / sa
 ---
 ```
 
+  <h3>Paper 右侧结果缩略图示例（点击放大）</h3>
+  <div class="research-page">
+    <div class="publications">
+      <ol class="bibliography">
+        <li>
+          <div class="row no-gutters">
+            <div class="pub-entry col-12 has-pub-thumb">
+              <div class="pub-title-row">
+                <div class="title">Direction is More Important than Speed: A Comparison of Discrete and Continuous Modeling of Stock Excess Returns</div>
+              </div>
+              <div class="author"><em>Albert Bo Zhao</em>, Tingting Cheng, and Yitong Shang</div>
+              <div class="periodical">Presentations: CFAM (2024, 2026); SJTU (2024); XJTLU (2025); FMA Asia/Pacific (Dec 2026).</div>
+              <div class="links">
+                <a class="btn btn-sm z-depth-0" role="button">Abs</a>
+                <a class="btn btn-sm z-depth-0" role="button">DOI</a>
+                <a class="btn btn-sm z-depth-0" role="button">My Thoughts</a>
+              </div>
+              <div class="pub-thumb">
+                <img src="{{ 'assets/img/posts/science/life-expectancy.png' | relative_url }}" alt="Paper result preview" data-zoomable loading="lazy">
+              </div>
+            </div>
+          </div>
+        </li>
+      </ol>
+    </div>
+  </div>
+  <p>在任意 <code>_bibliography/*.bib</code> 条目中添加一行 <code>preview</code> 即可启用（默认完整显示图表坐标轴，不裁剪）：</p>
+
+```bibtex
+preview = {assets/img/papers/direction_result.png},   % 方式一：完整相对路径
+preview = {direction_result.png},                     % 方式二：直接放进 assets/img/publication_preview/
+```
+
   <p class="mt-3">
     <a href="{{ '/blog/' | relative_url }}">&larr; 返回正式 Blog 页面</a>
+    &nbsp;&middot;&nbsp;
+    <a href="{{ '/research/' | relative_url }}">前往 Research 页面 &rarr;</a>
   </p>
 </div>

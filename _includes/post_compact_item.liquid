@@ -1,0 +1,99 @@
+{% assign post = include.post %}
+
+{% if post.external_source == blank %}
+  {% assign raw_text = post.content | strip_html | strip_newlines %}
+{% else %}
+  {% assign raw_text = post.feed_content | strip_html | strip_newlines %}
+{% endif %}
+{% assign char_count = raw_text | remove: ' ' | size %}
+{% assign word_count = raw_text | number_of_words %}
+{% assign word_threshold = word_count | times: 7 %}
+{% if char_count > word_threshold %}
+  {% assign read_time = char_count | divided_by: 450 | plus: 1 %}
+{% else %}
+  {% assign read_time = word_count | divided_by: 200 | plus: 1 %}
+{% endif %}
+
+{% assign is_external = false %}
+{% if post.redirect == blank %}
+  {% assign post_href = post.url | relative_url %}
+{% elsif post.redirect contains '://' %}
+  {% assign post_href = post.redirect %}
+  {% assign is_external = true %}
+{% else %}
+  {% assign post_href = post.redirect | relative_url %}
+{% endif %}
+
+{% assign bg_presets = "accent,warm,cool,sage,neutral" | split: "," %}
+{% assign primary_cat = post.categories | first %}
+{% assign effective_bg = "" %}
+{% if post.bg_color != blank %}
+  {% assign effective_bg = post.bg_color %}
+{% elsif primary_cat == 'AI' %}
+  {% assign effective_bg = 'cool' %}
+{% elsif primary_cat == 'Academic' %}
+  {% assign effective_bg = 'accent' %}
+{% elsif primary_cat == 'Essays' %}
+  {% assign effective_bg = 'warm' %}
+{% elsif primary_cat == 'Data' %}
+  {% assign effective_bg = 'sage' %}
+{% endif %}
+
+{% assign has_bg_color = false %}
+{% assign bg_tint_class = "" %}
+{% assign custom_bg_color = "" %}
+{% if effective_bg != "" %}
+  {% assign has_bg_color = true %}
+  {% if bg_presets contains effective_bg %}
+    {% assign bg_tint_class = " bg-tint-" | append: effective_bg %}
+  {% else %}
+    {% assign custom_bg_color = effective_bg %}
+  {% endif %}
+{% endif %}
+
+<li
+  class="compact-post-item{% if post.bg_img %} has-bg-img{% endif %}{% if has_bg_color %} has-bg-color{{ bg_tint_class }}{% endif %}{% if post.thumbnail %} has-thumb{% endif %}"
+  {% if primary_cat != blank %}data-post-cat="{{ primary_cat }}"{% endif %}
+  {% if post.bg_img or custom_bg_color != "" %}
+    style="{% if post.bg_img %}--post-bg-img: url('{{ post.bg_img | relative_url }}');{% endif %}{% if custom_bg_color != '' %}--post-bg-color: {{ custom_bg_color }};{% endif %}"
+  {% endif %}
+>
+  <div class="compact-post-row">
+    <span class="compact-post-date">{{ post.date | date: '%Y-%m-%d' }}</span>
+
+    <div class="compact-post-main">
+      <a
+        class="compact-post-title"
+        href="{{ post_href }}"
+        {% if is_external %}target="_blank" rel="noopener noreferrer"{% endif %}
+      >
+        {{- post.title -}}
+        {% if is_external %}
+          <i class="fa-solid fa-arrow-up-right-from-square fa-2xs compact-post-ext-icon" aria-hidden="true"></i>
+        {% endif %}
+      </a>
+      {% if post.description != blank %}
+        <div class="compact-post-desc">{{ post.description }}</div>
+      {% endif %}
+    </div>
+
+    <div class="compact-post-meta">
+      {% if primary_cat != blank %}
+        <span class="compact-post-cat">{{ primary_cat }}</span>
+      {% endif %}
+      <span class="compact-post-readtime">{{ read_time }} min</span>
+      {% if site.enable_goatcounter and site.goatcounter_code and post.redirect == blank %}
+        <span class="gc-views" data-gc-path="{{ post.url | relative_url }}" hidden>
+          <i class="fa-regular fa-eye fa-xs" aria-hidden="true"></i>
+          <span class="gc-count-num"></span>
+        </span>
+      {% endif %}
+    </div>
+
+    {% if post.thumbnail != blank %}
+      <div class="compact-post-thumb">
+        <img src="{{ post.thumbnail | relative_url }}" alt="{{ post.title | escape }}" data-zoomable loading="lazy">
+      </div>
+    {% endif %}
+  </div>
+</li>
