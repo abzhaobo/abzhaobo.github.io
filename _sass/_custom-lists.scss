@@ -798,18 +798,84 @@ html[data-theme="dark"] .post-list.post-list-compact {
       align-items: center;
       gap: 0.28rem;
       padding: 0.16rem 0.55rem;
+      font-family: inherit;
       font-size: 0.78rem;
       line-height: 1.4;
       border-radius: 4px;
       border: 1px solid var(--global-divider-color);
+      background: transparent;
       color: var(--global-text-color);
       text-decoration: none;
+      cursor: pointer;
       transition: color 0.16s ease, border-color 0.16s ease;
 
-      &:hover {
+      &:hover,
+      &.is-open {
         color: var(--global-theme-color);
         border-color: var(--global-theme-color);
         text-decoration: none;
+      }
+    }
+
+    .profile-email-box {
+      max-height: 0;
+      overflow: hidden;
+      opacity: 0;
+      margin-top: 0;
+      border: 1px dashed transparent;
+      border-radius: 4px;
+      transition: max-height 0.18s ease, opacity 0.16s ease, margin-top 0.16s ease, border-color 0.16s ease;
+
+      &.open {
+        max-height: 6rem;
+        opacity: 1;
+        margin-top: 0.45rem;
+        border-color: var(--global-divider-color);
+      }
+    }
+
+    .profile-email-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.4rem;
+      flex-wrap: wrap;
+      padding: 0.35rem 0.5rem;
+      font-size: 0.78rem;
+      line-height: 1.4;
+    }
+
+    .profile-email-addr {
+      color: var(--global-text-color);
+      text-decoration: none;
+      word-break: break-all;
+
+      &:hover {
+        color: var(--global-theme-color);
+        text-decoration: underline;
+      }
+    }
+
+    .profile-email-copy {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.25rem;
+      padding: 0.12rem 0.45rem;
+      font-family: inherit;
+      font-size: 0.74rem;
+      line-height: 1.35;
+      border-radius: 4px;
+      border: 1px solid var(--global-divider-color);
+      background: transparent;
+      color: var(--global-text-color-light);
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: color 0.16s ease, border-color 0.16s ease;
+
+      &:hover,
+      &.is-copied {
+        color: var(--global-theme-color);
+        border-color: var(--global-theme-color);
       }
     }
   }

@@ -11,9 +11,15 @@ profile:
     <div class="profile-meta">
       <div class="profile-office"><i class="fa-solid fa-location-dot fa-xs" aria-hidden="true"></i> Room 520, School of Finance</div>
       <div class="profile-links">
-        <a href="mailto:zhaobo@nankai.edu.cn" class="profile-pill"><i class="fa-regular fa-envelope fa-xs" aria-hidden="true"></i> Email</a>
+        <button type="button" class="profile-pill profile-email-toggle" aria-expanded="false" aria-controls="profile-email-box"><i class="fa-regular fa-envelope fa-xs" aria-hidden="true"></i> Email</button>
         <a href="/assets/pdf/Bo-CV.pdf" class="profile-pill"><i class="fa-regular fa-file-pdf fa-xs" aria-hidden="true"></i> CV</a>
         <a href="https://scholar.google.com/citations?user=_XDNDfEAAAAJ" target="_blank" rel="noopener noreferrer" class="profile-pill"><i class="ai ai-google-scholar" aria-hidden="true"></i> Scholar</a>
+      </div>
+      <div id="profile-email-box" class="profile-email-box" aria-hidden="true">
+        <div class="profile-email-inner">
+          <a href="mailto:zhaobo@nankai.edu.cn" class="profile-email-addr">zhaobo@nankai.edu.cn</a>
+          <button type="button" class="profile-email-copy" data-copy-email="zhaobo@nankai.edu.cn" aria-label="Copy email address"><i class="fa-regular fa-copy fa-xs" aria-hidden="true"></i> <span>Copy</span></button>
+        </div>
       </div>
     </div>
 

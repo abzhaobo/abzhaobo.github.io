@@ -80,3 +80,73 @@ layout: default
     {% endif %}
   </article>
 </div>
+
+<script>
+  (function () {
+    var toggle = document.querySelector('.profile-email-toggle');
+    var box = document.getElementById('profile-email-box');
+    if (toggle && box) {
+      toggle.addEventListener('click', function () {
+        var isOpen = box.classList.toggle('open');
+        toggle.classList.toggle('is-open', isOpen);
+        toggle.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+        box.setAttribute('aria-hidden', isOpen ? 'false' : 'true');
+      });
+    }
+
+    var copyBtn = document.querySelector('.profile-email-copy');
+    if (copyBtn) {
+      var resetTimer = null;
+      var fallbackCopy = function (text) {
+        var ta = document.createElement('textarea');
+        ta.value = text;
+        ta.setAttribute('readonly', '');
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        try {
+          document.execCommand('copy');
+        } finally {
+          document.body.removeChild(ta);
+        }
+      };
+
+      copyBtn.addEventListener('click', function () {
+        var email = copyBtn.getAttribute('data-copy-email');
+        if (!email) return;
+
+        var markCopied = function () {
+          var icon = copyBtn.querySelector('i');
+          var label = copyBtn.querySelector('span');
+          if (icon) {
+            icon.classList.remove('fa-copy');
+            icon.classList.add('fa-check');
+          }
+          if (label) label.textContent = 'Copied';
+          copyBtn.classList.add('is-copied');
+
+          if (resetTimer) clearTimeout(resetTimer);
+          resetTimer = setTimeout(function () {
+            if (icon) {
+              icon.classList.remove('fa-check');
+              icon.classList.add('fa-copy');
+            }
+            if (label) label.textContent = 'Copy';
+            copyBtn.classList.remove('is-copied');
+          }, 1800);
+        };
+
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(email).then(markCopied).catch(function () {
+            fallbackCopy(email);
+            markCopied();
+          });
+        } else {
+          fallbackCopy(email);
+          markCopied();
+        }
+      });
+    }
+  })();
+</script>
