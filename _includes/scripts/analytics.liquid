@@ -66,6 +66,28 @@
   <script data-goatcounter="https://{{ site.goatcounter_code }}.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
   <script>
     document.addEventListener('DOMContentLoaded', function () {
+      var storageKey = 'gc_show_views';
+      try {
+        var params = new URLSearchParams(window.location.search);
+        var viewParam = params.get('views');
+        if (viewParam === 'on' || viewParam === '1') {
+          localStorage.setItem(storageKey, '1');
+        } else if (viewParam === 'off' || viewParam === '0') {
+          localStorage.removeItem(storageKey);
+        }
+        if (viewParam === 'on' || viewParam === '1' || viewParam === 'off' || viewParam === '0') {
+          params.delete('views');
+          var qs = params.toString();
+          var cleanUrl = window.location.pathname + (qs ? '?' + qs : '') + window.location.hash;
+          if (window.history && window.history.replaceState) {
+            window.history.replaceState(null, '', cleanUrl);
+          }
+        }
+        if (localStorage.getItem(storageKey) !== '1') return;
+      } catch (e) {
+        return;
+      }
+
       var els = document.querySelectorAll('[data-gc-path]');
       if (!els.length) return;
       var base = 'https://{{ site.goatcounter_code }}.goatcounter.com/counter/';
