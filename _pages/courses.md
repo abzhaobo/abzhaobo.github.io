@@ -60,6 +60,12 @@ Questions, corrections, or suggestions? Feel free to leave a comment on the cour
         <li class="course-archive-item">
           <span class="course-archive-date">{{ course.term | default: course.year }}</span>
           <a class="course-archive-title" href="{{ course_url }}">{{ course.title }}</a>
+          {% if site.enable_goatcounter and site.goatcounter_code and course.redirect == blank %}
+            <span class="gc-views course-gc-views" data-gc-path="{{ course.url | relative_url }}" hidden>
+              <i class="fa-regular fa-eye fa-xs" aria-hidden="true"></i>
+              <span class="gc-count-num"></span>
+            </span>
+          {% endif %}
         </li>
       {% endfor %}
     </ul>

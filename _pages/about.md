@@ -14,6 +14,7 @@ profile:
         <button type="button" class="profile-pill profile-email-toggle" aria-expanded="false" aria-controls="profile-email-box"><i class="fa-regular fa-envelope fa-xs" aria-hidden="true"></i> Email</button>
         <a href="/assets/pdf/Bo-CV.pdf" class="profile-pill"><i class="fa-regular fa-file-pdf fa-xs" aria-hidden="true"></i> CV</a>
         <a href="https://scholar.google.com/citations?user=_XDNDfEAAAAJ" target="_blank" rel="noopener noreferrer" class="profile-pill"><i class="ai ai-google-scholar" aria-hidden="true"></i> Scholar</a>
+        <a href="https://papers.ssrn.com/sol3/cf_dev/AbsByAuth.cfm?per_id=2481579" target="_blank" rel="noopener noreferrer" class="profile-pill"><i class="ai ai-ssrn" aria-hidden="true"></i> SSRN</a>
       </div>
       <div id="profile-email-box" class="profile-email-box" aria-hidden="true">
         <div class="profile-email-inner">

@@ -21,6 +21,12 @@
           <span class="course-status-badge">{{ course.badge }}</span>
         {% endif %}
       </h3>
+      {% if site.enable_goatcounter and site.goatcounter_code and course.redirect == blank %}
+        <span class="gc-views course-gc-views" data-gc-path="{{ course.url | relative_url }}" hidden>
+          <i class="fa-regular fa-eye fa-xs" aria-hidden="true"></i>
+          <span class="gc-count-num"></span>
+        </span>
+      {% endif %}
     </div>
 
     {% if course.description != blank %}
